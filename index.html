@@ -56,6 +56,483 @@ const groups=[
 {name:"Mitigate & relieve",icon:"↘",desc:"Words for easing pain, severity, tension or worry.",words:[["Alleviate","To make suffering or a problem less severe.","relieve · ease · mitigate"],["Assuage","To make an unpleasant feeling less intense.","appease · soothe"],["Palliate","To lessen the severity of something without removing it.","mitigate · alleviate"],["Allay","To reduce fear, suspicion or worry.","soothe · calm · relieve"],["Abate","To become less intense or widespread.","diminish · subside · decrease"]]},
 {name:"Worsen & intensify",icon:"↗",desc:"Words for aggravating, escalating or making something stronger.",words:[["Exacerbate","To make a problem or bad situation worse.","aggravate · intensify"],["Aggravate","To make a situation or condition more serious.","worsen · exacerbate"],["Compound","To make a problem worse by adding to it.","intensify · magnify"],["Augment","To make something greater by adding to it.","increase · enlarge · amplify"],["Inflame","To provoke or intensify strong feelings or a situation.","incite · aggravate"]]}
 ];
+
+// WORDWEAVE: IMPORTED GRE VOCABULARY
+// Existing categories are reused wherever they overlap.
+// Duplicate words are skipped automatically.
+
+const importedGroups = [
+
+{
+name:"Insult, Slander & Mockery", icon:"✧",
+desc:"Words for insults, ridicule, defamation and mockery.",
+words:[
+["Affront","A deliberate insult.",""],
+["Aspersion","A damaging remark against someone's reputation.",""],
+["Calumny","A false statement meant to harm a reputation.",""],
+["Caricature","An exaggerated, comic portrayal.",""],
+["Denigrate","To belittle or defame.",""],
+["Deride","To ridicule.",""],
+["Impugn","To challenge as false or dishonest.",""],
+["Lampoon","To mock through satire.",""],
+["Malign","To speak ill of; harmful.",""],
+["Pejorative","Expressing disapproval; belittling.",""],
+["Satirical","Mocking people or society with wit.",""],
+["Slander","Spoken defamation.",""],
+["Stigmatize","To mark as disgraceful.",""]
+]
+},
+
+{
+name:"Bitter, Harsh & Biting Tone", icon:"⌁",
+desc:"Words describing sharp, bitter, severe or unpleasant expression.",
+words:[
+["Abrasive","Harsh and rough in manner.",""],
+["Acrimonious","Bitter and angry in tone.",""],
+["Astringent","Sharp, severe or harsh in manner.",""],
+["Cacophonous","Having a harsh, jarring sound.",""],
+["Caustic","Biting; bitterly sarcastic.",""],
+["Clamorous","Loud and insistent.",""],
+["Clangor","A loud, harsh, continuous noise.",""],
+["Incendiary","Provocative; stirring up conflict.",""],
+["Inimical","Hostile; harmful.",""],
+["Invidious","Likely to cause resentment; unfair.",""],
+["Mordant","Bitingly sarcastic.",""],
+["Shrill","Sharp, high and unpleasant.",""],
+["Stern","Severe; strict.",""],
+["Trenchant","Sharp, incisive and to the point.",""],
+["Virulent","Extremely harmful; bitterly hostile.",""]
+]
+},
+
+{
+name:"Aggressive & Quarrelsome", icon:"⚡",
+desc:"Words for hostility, confrontation and argumentative behaviour.",
+words:[
+["Agitate","To stir up; to disturb.",""],
+["Assail","To attack verbally or physically.",""],
+["Barrage","An overwhelming volley or attack.",""],
+["Belligerent","Hostile; ready to fight.",""],
+["Contentious","Likely to cause argument.",""],
+["Foment","To instigate or stir up trouble.",""],
+["Fractious","Irritable and quarrelsome.",""],
+["Goad","To provoke into action.",""],
+["Mutiny","A revolt against authority.",""],
+["Obstreperous","Noisy, unruly and hard to control.",""],
+["Polemical","Aggressively argumentative.",""],
+["Pugnacious","Combative; eager to fight.",""],
+["Rampant","Unrestrained; spreading wildly.",""],
+["Retaliate","To strike back; take revenge.",""],
+["Strife","Bitter conflict.",""],
+["Tempestuous","Stormy; turbulent.",""],
+["Truculent","Eager to fight; aggressive.",""]
+]
+},
+
+{
+name:"Hatred, Contempt & Disgust", icon:"◈",
+desc:"Words expressing hatred, hostility, dislike and scorn.",
+words:[
+["Abhor","To loathe.",""],
+["Animosity","Strong hostility.",""],
+["Animus","Hostile feeling; ill will.",""],
+["Antipathy","Deep dislike.",""],
+["Aversion","Strong dislike or reluctance.",""],
+["Contempt","Feeling that someone is inferior or worthless.",""],
+["Disdain","Scornful contempt.",""],
+["Enmity","Deep-rooted hostility.",""],
+["Loathe","To hate intensely.",""],
+["Misanthropic","Disliking or distrusting people in general.",""],
+["Odious","Extremely unpleasant; hateful.",""],
+["Repugnant","Disgusting; distasteful.",""],
+["Scorn","Open contempt.",""],
+["Spurn","To reject with scorn.",""],
+["Xenophobic","Fearing or hating foreigners.",""]
+]
+},
+
+{
+name:"Anger & Irritation", icon:"〰",
+desc:"Words describing annoyance, anger and frustration.",
+words:[
+["Chagrin","Annoyance mixed with embarrassment.",""],
+["Curmudgeon","A bad-tempered, grumpy person.",""],
+["Exasperated","Extremely irritated.",""],
+["Indignant","Angry at unfair treatment.",""],
+["Irascible","Easily angered.",""],
+["Ire","Anger; wrath.",""],
+["Irksome","Irritating; tiresome.",""],
+["Nettlesome","Annoying; irritating.",""],
+["Petulant","Childishly sulky or bad-tempered.",""],
+["Temper","State of mind; tendency to anger.",""],
+["Umbrage","Offense; resentment.",""],
+["Vexation","Annoyance; irritation.",""]
+]
+},
+
+{
+name:"Rude, Arrogant & Ill-Mannered", icon:"◇",
+desc:"Words describing arrogance, insolence and poor manners.",
+words:[
+["Bombastic","High-sounding but empty speech.",""],
+["Boorish","Coarse; insensitive.",""],
+["Bravado","A show of boldness.",""],
+["Brazen","Bold and shameless.",""],
+["Cavalier","Casually dismissive; offhand.",""],
+["Churlish","Rude and surly.",""],
+["Dowdy","Unfashionable; frumpy.",""],
+["Effrontery","Insolent boldness.",""],
+["Elitist","Believing a select group should rule.",""],
+["Gauche","Awkward; lacking social grace.",""],
+["Gawky","Awkward and clumsy.",""],
+["Haughty","Arrogantly superior.",""],
+["Imperious","Domineering.",""],
+["Impertinent","Disrespectful; bold.",""],
+["Impudent","Shamelessly disrespectful.",""],
+["Indecorous","Improper; unseemly.",""],
+["Insolent","Rude and disrespectful.",""],
+["Irreverent","Showing no respect.",""],
+["Officious","Pushy; interfering.",""],
+["Philistine","A person indifferent to art and culture.",""],
+["Pomposity","Self-important behaviour.",""],
+["Presumptuous","Overstepping; too forward.",""],
+["Pretentious","Trying to seem more important than one is.",""],
+["Sanctimonious","Acting morally superior.",""],
+["Slovenly","Untidy; careless.",""],
+["Temerity","Reckless boldness; nerve.",""]
+]
+},
+
+{
+name:"Pretense, Show & Fakery", icon:"✦",
+desc:"Words for artificial behaviour, imitation and false appearances.",
+words:[
+["Affectation","Artificial behaviour to impress.",""],
+["Baroque","Highly ornate and detailed.",""],
+["Burnish","To polish; to improve.",""],
+["Counterfeit","To forge; fake.",""],
+["Embellish","To decorate; to add details.",""],
+["Feign","To pretend.",""],
+["Flamboyant","Showy; bold.",""],
+["Florid","Overly ornate; flowery.",""],
+["Ornate","Elaborately decorated.",""],
+["Ostentatious","Showy; meant to impress.",""],
+["Panache","Stylish confidence.",""],
+["Pastiche","Work imitating other styles.",""],
+["Sham","Fake; a pretense.",""],
+["Spurious","False; not genuine.",""]
+]
+},
+
+{
+name:"Deceit, Trickery & Cunning", icon:"◉",
+desc:"Words describing deception, dishonesty and manipulation.",
+words:[
+["Belie","To give a false impression of.",""],
+["Canny","Shrewd; careful.",""],
+["Chicanery","Trickery; deception.",""],
+["Cloak","To conceal.",""],
+["Devious","Sneaky; underhanded.",""],
+["Disingenuous","Insincere; pretending to be candid.",""],
+["Dissemble","To hide true feelings or intentions.",""],
+["Dupe","To trick.",""],
+["Duplicitous","Deceitful; two-faced.",""],
+["Equivocate","To speak vaguely to avoid commitment.",""],
+["Feint","A deceptive move.",""],
+["Inveigle","To persuade by flattery or trickery.",""],
+["Mendacity","Dishonesty; lying.",""],
+["Perfidy","Treachery; betrayal.",""],
+["Ploy","A tactic to gain advantage.",""],
+["Prevaricate","To avoid the truth; speak evasively.",""],
+["Skullduggery","Underhanded trickery.",""],
+["Swindle","To cheat out of money.",""],
+["Wily","Cunning.",""]
+]
+},
+
+{
+name:"Secret, Hidden & Underhanded", icon:"◌",
+desc:"Words describing secrecy, concealment and hidden motives.",
+words:[
+["Arcane","Known to few; mysterious.",""],
+["Clandestine","Kept secret, often illicitly.",""],
+["Covert","Secret; hidden.",""],
+["Furtive","Sneaky; secretive.",""],
+["Latitude","Freedom of action; scope.",""],
+["Surreptitious","Done secretly.",""],
+["Ulterior","Hidden; often referring to motives.",""]
+]
+},
+
+{
+name:"Immoral & Corrupt Character", icon:"⚑",
+desc:"Words describing corruption, cruelty and questionable morality.",
+words:[
+["Base","Morally low; ignoble.",""],
+["Bawdy","Humorously indecent.",""],
+["Callous","Cruel; insensitive.",""],
+["Decadent","In moral or cultural decline.",""],
+["Depravity","Moral corruption.",""],
+["Despotic","Tyrannical.",""],
+["Draconian","Extremely harsh, especially laws.",""],
+["Gloat","To enjoy others' misfortune.",""],
+["Libertine","A person without moral restraint.",""],
+["Malevolent","Wishing harm on others.",""],
+["Malfeasance","Wrongdoing by an official.",""],
+["Mercenary","Motivated only by money.",""],
+["Miscreant","Wrongdoer; villain.",""],
+["Prurient","Having an unhealthy interest in sex.",""],
+["Reprobate","An immoral person.",""],
+["Sadistic","Taking pleasure in others' pain.",""],
+["Skirt","To go around; to avoid.",""],
+["Sordid","Dirty; morally degraded.",""],
+["Turpitude","Wickedness.",""],
+["Unscrupulous","Without moral principles.",""],
+["Venal","Open to bribery; corrupt.",""]
+]
+},
+
+{
+name:"Honest, Moral & Principled", icon:"✧",
+desc:"Words for integrity, fairness, sincerity and moral character.",
+words:[
+["Altruistic","Selfless; concerned for others.",""],
+["Candid","Open and honest.",""],
+["Chivalrous","Courteous and honourable.",""],
+["Contrite","Remorseful.",""],
+["Egalitarian","Believing in equality.",""],
+["Equitable","Fair and impartial.",""],
+["Estimable","Worthy of respect.",""],
+["Immaculate","Perfectly clean; spotless.",""],
+["Ingenuous","Innocent; frank.",""],
+["Inviolate","Unbroken; untouched; pure.",""],
+["Pious","Deeply religious.",""],
+["Pristine","Pure; untouched.",""],
+["Probity","Strong moral principles.",""],
+["Scrupulous","Careful; principled.",""],
+["Veracity","Truthfulness.",""]
+]
+},
+
+{
+name:"Generous, Kind & Friendly", icon:"♡",
+desc:"Words for generosity, kindness, warmth and goodwill.",
+words:[
+["Affinity","Liking; natural attraction.",""],
+["Amicable","Friendly.",""],
+["Beneficent","Doing good; charitable.",""],
+["Benevolent","Kind; generous.",""],
+["Benign","Kind; harmless.",""],
+["Boon","A benefit; blessing.",""],
+["Commiserate","To show sympathy.",""],
+["Congenial","Pleasant; agreeable.",""],
+["Convivial","Friendly; lively; sociable.",""],
+["Endow","To give; to provide.",""],
+["Gregarious","Sociable.",""],
+["Innocuous","Harmless.",""],
+["Largesse","Generosity.",""],
+["Magnanimous","Generous and forgiving.",""],
+["Munificent","Very generous.",""],
+["Salubrious","Healthy; beneficial.",""],
+["Salutary","Beneficial; healthful.",""]
+]
+},
+
+{
+name:"Flattery, Charm & Coaxing", icon:"❋",
+desc:"Words for persuasion, charm, flattery and enticement.",
+words:[
+["Beguile","To charm; to deceive.",""],
+["Cajole","To persuade by flattery.",""],
+["Coddle","To pamper.",""],
+["Enchant","To charm.",""],
+["Enthrall","To captivate.",""],
+["Entreat","To plead earnestly.",""],
+["Evoke","To call to mind; to provoke a feeling.",""],
+["Exhort","To urge strongly.",""],
+["Fawn","To flatter to gain favour.",""],
+["Grovel","To act submissively.",""],
+["Heady","Exhilarating; intoxicating.",""],
+["Obsequious","Excessively eager to please.",""],
+["Piquant","Pleasantly sharp; stimulating.",""],
+["Scintillating","Sparkling; brilliant.",""],
+["Supplicate","To beg humbly.",""],
+["Tantalizing","Teasingly tempting.",""],
+["Wheedle","To coax with flattery.",""]
+]
+},
+
+{
+name:"Obedience, Compliance & Acceptance", icon:"↘",
+desc:"Words for submission, agreement and willingness to comply.",
+words:[
+["Abet","To assist wrongdoing.",""],
+["Acquiesce","To agree quietly.",""],
+["Amenable","Open to suggestions.",""],
+["Brook","To tolerate.",""],
+["Capitulate","To surrender.",""],
+["Condone","To accept or overlook wrongdoing.",""],
+["Conducive","Helpful; making something likely.",""],
+["Countenance","To tolerate; also a facial expression.",""],
+["Pliant","Flexible; yielding.",""],
+["Quiescent","Inactive; submissive.",""],
+["Subservient","Submissive; subordinate.",""],
+["Tractable","Easily managed.",""]
+]
+},
+
+{
+name:"Rebellion, Removal & Force", icon:"↗",
+desc:"Words for resistance, defiance, removal and opposition to authority.",
+words:[
+["Abrogate","To formally cancel.",""],
+["Alienate","To isolate; to turn away.",""],
+["Banish","To send away; to cast out.",""],
+["Coercion","Forcing by threat.",""],
+["Contravene","To break a law or rule.",""],
+["Depose","To remove from power.",""],
+["Dissent","Disagreement with authority.",""],
+["Dissident","A person who challenges authority.",""],
+["Duress","Force or threat used to compel.",""],
+["Flout","To openly disregard a rule.",""],
+["Iconoclastic","Challenging established beliefs.",""],
+["Jettison","To discard.",""],
+["Oust","To expel.",""],
+["Quash","To suppress; to cancel.",""],
+["Relegate","To demote; to push aside.",""],
+["Subvert","To undermine authority.",""],
+["Supplant","To take the place of.",""],
+["Transgression","Violation of a law.",""],
+["Vanquish","To defeat completely.",""]
+]
+},
+
+{
+name:"Brave & Bold", icon:"✦",
+desc:"Words describing courage, passion and fearless determination.",
+words:[
+["Ardent","Passionate; enthusiastic.",""],
+["Audacious","Boldly daring.",""],
+["Avid","Eager; enthusiastic.",""],
+["Fervent","Intensely passionate.",""],
+["Fervid","Intensely enthusiastic.",""],
+["Fervor","Intense passion.",""],
+["Foolhardy","Recklessly daring.",""],
+["Fortitude","Mental strength; courage.",""],
+["Indefatigable","Never tiring.",""],
+["Intrepid","Fearless.",""],
+["Mettlesome","Spirited; courageous.",""],
+["Plucky","Brave and spirited.",""],
+["Stalwart","Loyal; steadfast; sturdy.",""],
+["Valor","Great courage.",""],
+["Zealous","Fervently devoted.",""]
+]
+},
+
+{
+name:"Determined, Persistent & Hard-Working", icon:"◆",
+desc:"Words for diligence, persistence and unwavering commitment.",
+words:[
+["Conviction","Firm belief; determination.",""],
+["Dogged","Stubbornly persistent.",""],
+["Headstrong","Willful; determined.",""],
+["Industrious","Hard-working.",""],
+["Painstaking","Extremely careful and thorough.",""],
+["Pertinacious","Persistent; stubborn.",""],
+["Rigor","Strictness; thoroughness.",""],
+["Sedulous","Diligent; persevering.",""],
+["Steadfast","Firmly loyal and resolute.",""],
+["Surmount","To overcome.",""]
+]
+}
+
+];
+
+// Merge categories which already exist in Wordweave.
+function mergeImportedWords(categoryName, newWords) {
+  const target = groups.find(
+    g => g.name.toLowerCase() === categoryName.toLowerCase()
+  );
+  if (!target) return;
+
+  const existing = new Set(
+    groups.flatMap(g => g.words.map(w => w[0].toLowerCase()))
+  );
+
+  newWords.forEach(word => {
+    if (!existing.has(word[0].toLowerCase())) {
+      target.words.push(word);
+      existing.add(word[0].toLowerCase());
+    }
+  });
+}
+
+// Category 1: merge criticism and reprimand.
+mergeImportedWords("Criticism & disapproval", [
+  ["Admonish","To warn or scold firmly.",""],
+  ["Berate","To scold at length.",""],
+  ["Captious","Eager to find fault; nitpicking.",""],
+  ["Decry","To condemn openly.",""],
+  ["Denounce","To condemn publicly.",""],
+  ["Deprecate","To express disapproval of.",""],
+  ["Diatribe","Bitter, abusive verbal attack.",""],
+  ["Excoriate","To criticize very harshly.",""],
+  ["Harangue","Long, forceful, angry speech.",""],
+  ["Indictment","Formal charge; serious accusation.",""],
+  ["Opprobrium","Harsh public criticism or disgrace.",""],
+  ["Quibble","Minor objection; to argue over trivia.",""],
+  ["Scathing","Severely critical.",""],
+  ["Tirade","Long, angry rant.",""],
+  ["Upbraid","To scold harshly.",""]
+]);
+
+// Category 14: merge praise, respect and reverence.
+mergeImportedWords("Praise & admiration", [
+  ["Aggrandize","To make seem greater.",""],
+  ["Approbation","Approval; praise.",""],
+  ["August","Respected; majestic.",""],
+  ["Canonize","To declare a saint; to revere.",""],
+  ["Deference","Respectful submission.",""],
+  ["Deify","To treat as a god.",""],
+  ["Heed","To pay attention to.",""],
+  ["Laudable","Praiseworthy.",""],
+  ["Lionize","To treat as a celebrity.",""],
+  ["Numinous","Sacred; spiritual.",""],
+  ["Obeisance","Deference; bow of respect.",""],
+  ["Redoubtable","Formidable; commanding respect.",""],
+  ["Tout","To promote or praise loudly.",""],
+  ["Venerate","To respect deeply.",""]
+]);
+
+// Category 20: merge rigidness and stubbornness.
+mergeImportedWords("Stubbornness & inflexibility", [
+  ["Dogmatic","Rigidly opinionated.",""],
+  ["Entrenched","Firmly established.",""],
+  ["Immutable","Unchangeable.",""],
+  ["Implacable","Cannot be appeased.",""],
+  ["Inveterate","Long-established; habitual.",""],
+  ["Ironclad","Unbreakable; rigid.",""],
+  ["Ossify","To harden; to become rigid.",""],
+  ["Tenuous","Thin; weak; flimsy.",""]
+]);
+
+// Add the remaining new categories, skipping duplicate words.
+const allExistingWords = new Set(
+  groups.flatMap(g => g.words.map(w => w[0].toLowerCase()))
+);
+
+importedGroups.forEach(category => {
+  const uniqueWords = category.words.filter(w => {
+    const key = w[0].toLowerCase();
+    if (allExistingWords.has(key)) return false;
+    allExistingWords.add(key);
+    return true;
+  });
+
+  if (uniqueWords.length) {
+    groups.push({...category, words:uniqueWords});
+  }
+});
 const flat=groups.flatMap(g=>g.words.map(w=>({word:w[0],meaning:w[1],syn:w[2],group:g.name})));
 let filter="All",activeGroup=null,cardIndex=0,flipped=false,learned=new Set(),quizIndex=0,score=0,answered=false;
 const $=id=>document.getElementById(id);
